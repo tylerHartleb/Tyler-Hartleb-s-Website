@@ -33,7 +33,7 @@
 </template>
 
 <style lang="scss">
-    @use 'src/assets/functions';
+    @use '@/assets/functions';
     
     .publications-section {
         margin-bottom: 8rem;

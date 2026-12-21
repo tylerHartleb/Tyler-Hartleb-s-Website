@@ -24,7 +24,7 @@
 </script>
 
 <style lang="scss">
-    @use 'src/assets/functions';
+    @use '@/assets/functions';
 
     .card {
         background-color: var(--color-background);

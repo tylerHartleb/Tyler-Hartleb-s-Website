@@ -89,8 +89,8 @@
 			const headerOffset = root.value.scrollHeight;
 			const targetPosition = elementPosition + window.pageYOffset - headerOffset - 16;
 
-			if (targetPosition < window.scrollY && key != activeElement) {
-				updateActive(key);
+			if (targetPosition < window.scrollY) {
+				if (key !== activeElement.value) updateActive(key);
 				return false;
 			}
 
@@ -161,7 +161,7 @@
 </script>
 
 <style lang="scss">
-	@use 'src/assets/typography' as *;
+	@use '@/assets/typography' as *;
 
 	$font-size-nav: 1.125rem;
 

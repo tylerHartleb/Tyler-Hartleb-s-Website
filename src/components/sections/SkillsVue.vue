@@ -1,4 +1,4 @@
-l<template>
+<template>
     <div class="skills-section" id="skills">
         <h2 class="heading-title" v-html="'Skills'" />
         <ul class="skills__container">
@@ -6,7 +6,7 @@ l<template>
                 <Card :title="title">
                     <template #body>
                         <ul>
-                            <li class="skills-card__item" v-for="{skill, svg} in skills">
+                            <li class="skills-card__item" v-for="{skill, svg} in skills" :key="skill">
                                 <img class="skill-card__image" :src="svg" aria-hidden="true">
                                 <span v-html="skill" />
                             </li>

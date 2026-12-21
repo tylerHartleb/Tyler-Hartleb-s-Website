@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 
-export const useThemeStore = defineStore({
-  id: "colors",
+export const useThemeStore = defineStore("colors", {
   state: () => ({
     currentTheme: 'default',
     themes: {

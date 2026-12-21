@@ -9,7 +9,7 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         additionalData: `
-          @use "./src/assets/base.scss" as *;
+          @use "@/assets/base.scss" as *;
         `,
       },
     },

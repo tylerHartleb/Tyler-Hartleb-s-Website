@@ -10,9 +10,11 @@ import smoothscroll from 'smoothscroll-polyfill';
 
 
 import { Amplify } from 'aws-amplify';
-import aws_exports from './aws-exports';  
-
-Amplify.configure(aws_exports); 
+// Amplify generates this file during deployment.
+const configs = import.meta.glob("./aws-exports.js", { eager: true, import: "default" });
+if (configs["./aws-exports.js"]) {
+  Amplify.configure(configs["./aws-exports.js"]);
+}
 
 smoothscroll.polyfill();
 
