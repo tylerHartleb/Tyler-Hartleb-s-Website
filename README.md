@@ -34,10 +34,11 @@ npm run lint
 
 ## Deployment
 
-Connect the GitHub repository to AWS Amplify Gen 3 as a static app with
-`main` as the production branch. The build in `amplify.jsonc` publishes
-`dist/` and falls back to `/index.html` for Vue Router. The site needs
-no AWS client configuration or backend credentials.
+AWS Amplify Gen 3 deploys `main` to [www.tylerhartleb.ca](https://www.tylerhartleb.ca)
+from the `tyler-hartleb-website` app in `us-east-2`. The root domain uses
+an HTTP 302 redirect to www. Route 53 manages the DNS records.
 
-Before transferring the domain, verify the generated deployment URL,
-including the résumé link, and compare redirects with the existing host.
+The build in `amplify.jsonc` publishes `dist/` and falls back to
+`/index.html` for Vue Router. No AWS client configuration or backend
+credentials are required. Check the [default deployment URL](https://tyler-hartleb-website.amplify.app)
+to troubleshoot the build independently of the custom domain.
