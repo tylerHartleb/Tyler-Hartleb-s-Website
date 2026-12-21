@@ -4,7 +4,7 @@ import prettier from "@vue/eslint-config-prettier/skip-formatting";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist/**", "amplify/**"] },
+  { ignores: ["dist/**"] },
   js.configs.recommended,
   ...vue.configs["flat/essential"],
   { files: ["src/**/*.{js,vue}"], languageOptions: { globals: globals.browser } },
