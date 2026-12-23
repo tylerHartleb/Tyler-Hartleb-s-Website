@@ -15,7 +15,7 @@
 			
 			<transition name="slide">
 				<nav v-if="!isMobile || navOpen" class="header-nav">
-					<ul class="nav__container">
+					<ul ref="navContainer" class="nav__container">
 						<li v-for="(item, key) in navList" :key="key">
 							<button class="nav__item" :class="['_' + key, {'_active' : item.active}]" @click="updateActive(key), toggleNav(), scrollToViewAdjusted(key);" v-html="key" />
 						</li>
@@ -28,25 +28,14 @@
 </template>
 
 <script setup>
-	import { nextTick, onMounted, reactive, ref } from 'vue';
+	import { reactive, ref, watch } from 'vue';
 	import { useBreakpoints } from '../scripts/breakpoints';
 	import { useEventListener } from '../scripts/event';
  
 	const root = ref(null);
 
-	// Width logic
-
-	const { windowWidth, isMobile } = useBreakpoints();
-
-	async function resizeWidth() {
-		await nextTick()
-		if (windowWidth.value > 768) {
-			root.value.querySelector('.active-marker').style.width = calculateWidth(activeElement.value) + 'px';
-			moveActiveMarker(activeElement.value);
-		}
-	}
-
-	useEventListener(window, 'resize', resizeWidth, 100);
+	const { isMobile } = useBreakpoints();
+	const navContainer = ref(null);
 
 	// Website navigation functionality
 	const sections = {
@@ -61,11 +50,10 @@
 
 	const activeElement = ref('home');
 
-	async function updateActive(title) {
+	function updateActive(title) {
 		navList[activeElement.value].active = false;
 		navList[title].active = true;
 		activeElement.value = title;
-		if (!isMobile.value) await moveActiveMarker(title);
 	}
 
 	function debounce(callback, interval) {
@@ -123,26 +111,26 @@
 
 	// Desktop functionality
 
-	async function moveActiveMarker(title) {
-		var precedingWidths = 0
+	function moveActiveMarker() {
+		const active = navContainer.value?.querySelector('.nav__item._active');
+		if (!active || isMobile.value) return;
 
-		Object.keys(navList).every(nav => {
-			if (nav === title) return false
-
-			precedingWidths += calculateWidth(nav)
-
-			return true
-		})
-
-		const marker = root.value.querySelector('.active-marker')
-		marker.style.width = calculateWidth(title) + 'px'
-		marker.style.left = precedingWidths + 'px'
+		const marker = root.value.querySelector('.active-marker');
+		const { left, width } = active.getBoundingClientRect();
+		marker.style.width = width + 'px';
+		marker.style.left = (left - marker.offsetParent.getBoundingClientRect().left) + 'px';
 	}
 
-	function calculateWidth(classString) {
-		const element = root.value.querySelector('._' + classString)
-		return element?.scrollWidth
-	}
+	watch(activeElement, moveActiveMarker, { flush: 'post' });
+
+	watch([navContainer, isMobile], ([container, mobile], _, onCleanup) => {
+		if (!container || mobile) return;
+
+		// Font loading can resize any button and shift the active one.
+		const observer = new ResizeObserver(moveActiveMarker);
+		container.querySelectorAll('.nav__item').forEach(item => observer.observe(item));
+		onCleanup(() => observer.disconnect());
+	}, { flush: 'post' });
 
 	async function scrollToViewAdjusted(element) {
 		const elementPosition = document.getElementById(element).getBoundingClientRect().top
@@ -154,10 +142,6 @@
 			behavior: "smooth"
 		});
 	}
-
-	onMounted(() => {
-		if (!isMobile.value) root.value.querySelector('.active-marker').style.width = calculateWidth('home') + 'px'
-	})
 </script>
 
 <style lang="scss">
